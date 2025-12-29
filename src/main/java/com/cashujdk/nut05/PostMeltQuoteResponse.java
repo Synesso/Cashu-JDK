@@ -7,6 +7,8 @@ public class PostMeltQuoteResponse {
     public String state;
     public long expiry;
 
+    public PostMeltQuoteResponse() {}
+
     public PostMeltQuoteResponse(String quote, long amount, String unit, String state, long expiry) {
         this.quote = quote;
         this.amount = amount;

@@ -21,7 +21,11 @@ public class PostMeltQuoteBolt11Response extends PostMeltQuoteResponse {
     @JsonInclude(JsonInclude.Include.NON_NULL)
     public List<BlindSignature> change;
 
-    PostMeltQuoteBolt11Response(
+    public PostMeltQuoteBolt11Response() {
+        super();
+    }
+
+    public PostMeltQuoteBolt11Response(
             String request,
             String quote,
             long amount,
@@ -33,6 +37,7 @@ public class PostMeltQuoteBolt11Response extends PostMeltQuoteResponse {
             List<BlindSignature> change
     ){
         super(quote, amount, unit, state, expiry);
+        this.request = request;
         this.feeReserve = feeReserve;
         this.paymentPreimage = paymentPreimage;
         this.change = change;
